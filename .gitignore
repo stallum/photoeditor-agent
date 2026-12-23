@@ -1,2 +1,37 @@
-inputs/
+# Fotografias de entrada (RAWs e pastas de trabalhos) — nunca versionar
+inputs/*
+!inputs/photos/
+inputs/photos/*
+!inputs/photos/.gitkeep
+
+# Resultados gerados pelo agente
 outputs/
+
+# Arquivos RAW e exportações em qualquer lugar do repositório
+*.ARW
+*.arw
+*.CR2
+*.cr2
+*.CR3
+*.cr3
+*.NEF
+*.nef
+*.RAF
+*.raf
+*.DNG
+*.dng
+*.ORF
+*.orf
+*.RW2
+*.rw2
+*.xmp
+
+# Configurações locais do Claude
+.claude/settings.local.json
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Gerado pelo kit de teste do Windows
+teste-windows/MENSAGENS-PARA-O-CLAUDE.txt

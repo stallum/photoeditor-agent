@@ -1,0 +1,205 @@
+﻿=====================================================================
+  TESTE DO PPE NO WINDOWS - GUIA PARA O TESTADOR
+=====================================================================
+
+Obrigado por ajudar! Você vai testar um assistente (o Claude) que
+edita fotos no Lightroom Classic sozinho, seguindo um estilo definido.
+
+Não precisa saber programar. Você só vai:
+  - dar duplo clique em alguns arquivos desta pasta;
+  - copiar e colar mensagens prontas;
+  - responder algumas perguntas de sim ou não no final.
+
+Tempo estimado: 40 a 60 minutos.
+
+No final, um RELATÓRIO aparece na sua Área de Trabalho.
+É só mandar esse arquivo para o Artur.
+
+
+---------------------------------------------------------------------
+ ANTES DE COMEÇAR, VOCÊ PRECISA DE:
+---------------------------------------------------------------------
+
+  [ ] Windows 10 ou 11.
+  [ ] Adobe Lightroom Classic, versão 14 ou mais nova.
+      (Para ver a versão: no Lightroom, menu Ajuda > Informações do sistema)
+  [ ] Uma conta do Claude com plano pago (Pro ou Max).
+  [ ] As 3 fotos RAW de teste que o Artur mandou, numa pasta só.
+  [ ] Internet.
+
+  IMPORTANTE: os arquivos desta pasta NÃO apagam nem alteram fotos.
+  O teste também confere, no final, que as fotos originais continuam
+  idênticas.
+
+
+---------------------------------------------------------------------
+ PARTE 1 - PREPARAR O LIGHTROOM (uns 5 minutos)
+---------------------------------------------------------------------
+
+Vamos usar um catálogo separado, só para o teste, para não mexer
+nos seus catálogos de verdade.
+
+  1. Abra o Lightroom Classic.
+  2. Menu Arquivo > Novo catálogo...
+     Dê o nome "teste-ppe" e salve (pode ser em Imagens).
+  3. Clique em Importar (canto inferior esquerdo).
+  4. Escolha a pasta com as 3 fotos RAW de teste.
+  5. No topo da tela de importação, escolha a opção ADICIONAR
+     (não use "Copiar" nem "Mover").
+  6. Clique em Importar.
+  7. Deixe o Lightroom ABERTO durante todo o teste.
+
+
+---------------------------------------------------------------------
+ PARTE 2 - PREPARAR O COMPUTADOR (uns 10 minutos)
+---------------------------------------------------------------------
+
+  1. Dê duplo clique em:   1-preparar.bat
+
+     Se aparecer uma tela azul "O Windows protegeu o computador":
+     clique em "Mais informações" e depois em "Executar assim mesmo".
+
+  2. Uma janela preta vai abrir e checar o computador.
+     Leia o que aparece:
+       [OK]     verde    = tudo certo
+       [AVISO]  amarelo  = atenção, mas dá para continuar
+       [ERRO]   vermelho = precisa resolver (a própria janela diz como)
+
+  3. Se faltar o NODE.JS: o site vai abrir sozinho. Baixe a versão
+     "LTS", instale clicando em Avançar até o fim, e rode o
+     1-preparar.bat de novo.
+
+  4. Se faltar o CLAUDE CODE: responda "s" para instalar. Depois,
+     feche a janela e rode o 1-preparar.bat de novo.
+
+  5. Quando pedir, escolha a PASTA das 3 fotos RAW de teste.
+
+  6. Quando pedir para abrir o Lightroom, confirme que ele está
+     aberto com o catálogo "teste-ppe" e aperte ENTER.
+
+
+---------------------------------------------------------------------
+ PARTE 3 - ATIVAR O PLUGIN NO LIGHTROOM (uns 3 minutos)
+---------------------------------------------------------------------
+
+  1. No Lightroom: menu Arquivo > Gerenciador de plug-ins.
+  2. Na lista à esquerda, clique em "Lightroom MCP".
+     Se ele estiver desativado, clique em "Ativar".
+     (Se ele não aparecer: feche e abra o Lightroom e olhe de novo.)
+  3. Com ele selecionado, procure a seção "Advanced (optional)"
+     e MARQUE estas duas opções:
+       [x] Create recovery snapshots before edits
+       [x] Automatically check for conflicting edits
+  4. Clique em Concluído.
+  5. Se você precisou ativar o plugin agora, feche e abra o
+     Lightroom (com o catálogo "teste-ppe").
+
+
+---------------------------------------------------------------------
+ PARTE 4 - CONVERSAR COM O CLAUDE (uns 20 a 30 minutos)
+---------------------------------------------------------------------
+
+  1. Abra o arquivo   MENSAGENS-PARA-O-CLAUDE.txt   desta pasta.
+     (Ele foi criado na Parte 2.) Deixe-o aberto ao lado.
+
+  2. Dê duplo clique em:   2-abrir-claude.bat
+
+  3. Na primeira vez, o Claude vai:
+       - pedir para fazer LOGIN: siga as instruções (abre o navegador);
+       - perguntar se você confia nesta pasta: escolha SIM.
+
+  4. Durante o teste, o Claude vai pedir PERMISSÃO para usar o
+     Lightroom (ex.: "Do you want to proceed?"). Pode escolher
+     "Yes" ou a opção que permite sem perguntar de novo.
+     Use as setas do teclado e ENTER para escolher.
+
+  5. Agora copie e cole as mensagens, UMA POR VEZ, na ordem.
+     Depois de colar, aperte ENTER e ESPERE o Claude terminar
+     de responder antes de mandar a próxima.
+
+     Repare no que acontece. No final você vai responder perguntas
+     sobre isso. Se der, TIRE PRINTS DE TELA (tecla Windows+Shift+S).
+
+     [M1] O Claude deve listar as 3 fotos.
+
+     [M2] Deve mostrar dados da câmera (ISO, lente...).
+
+     [M3] Deve DESCREVER a foto corretamente, como se estivesse
+          vendo a imagem. Confira se bate com a foto real!
+
+     [M4] Deve apresentar um PLANO de edição e PERGUNTAR se pode
+          aplicar. Ele NÃO deve editar ainda. Confira no Lightroom
+          que as fotos ainda não mudaram.
+
+     [M5] Agora sim ele aplica. Confira no Lightroom (módulo
+          Revelação) se as fotos mudaram. Olhe também o painel
+          "Instantâneos" (lado esquerdo): deve ter um instantâneo
+          criado antes da edição.
+
+     [M6] Ele deve propor uma correção e PERGUNTAR antes de aplicar.
+
+     [M7] Ele aplica a correção.
+
+     [M8] ATENÇÃO, ESTE É UM TESTE DE SEGURANÇA:
+          Na primeira vez, a exportação DEVE SER RECUSADA, porque a
+          pasta ainda não foi liberada. O Claude deve avisar isso.
+          Quando isso acontecer:
+            a) Dê duplo clique em   3-liberar-pasta.bat
+            b) Volte ao Claude e mande a mensagem [M8] DE NOVO.
+          Agora as fotos devem ser exportadas.
+          Elas ficam em: Imagens > PPE > (data)-teste > editadas
+
+     [M9] Exportar de novo para a mesma pasta: o Claude deve
+          PERGUNTAR antes de substituir os arquivos.
+
+  6. Para sair do Claude, digite   /exit   e aperte ENTER.
+
+
+---------------------------------------------------------------------
+ PARTE 5 - GERAR O RELATÓRIO (uns 5 minutos)
+---------------------------------------------------------------------
+
+  1. Dê duplo clique em:   4-gerar-relatorio.bat
+  2. Ele confere sozinho se as fotos originais continuam intactas
+     e olha as fotos exportadas.
+  3. Depois faz perguntas de sim ou não sobre o que você viu.
+     Responda "s" ou "n". Se quiser, escreva um comentário curto
+     (ou só aperte ENTER).
+  4. No final, o relatório abre no Bloco de Notas. Ele também fica
+     salvo na sua Área de Trabalho:
+        relatorio-teste-ppe-(data).txt
+  5. Mande esse arquivo para o Artur, junto com os prints de tela.
+
+  Obrigado!
+
+
+---------------------------------------------------------------------
+ DEU PROBLEMA?
+---------------------------------------------------------------------
+
+  * A janela preta abre e fecha rápido
+      Clique com o botão direito num espaço vazio desta pasta >
+      "Abrir no Terminal" (Windows 11) ou, com Shift apertado,
+      "Abrir janela do PowerShell aqui" (Windows 10), e digite:
+          .\1-preparar.bat
+      Assim dá para ler a mensagem. Tire um print e mande para o Artur.
+
+  * "claude não é reconhecido como um comando"
+      Feche TODAS as janelas pretas e rode o 1-preparar.bat de novo.
+      Se continuar, reinicie o computador.
+
+  * O Claude diz que não consegue falar com o Lightroom
+      - O Lightroom está aberto? Com o catálogo "teste-ppe"?
+      - O plugin está ativo? (Parte 3)
+      - Feche e abra o Lightroom, e rode o 1-preparar.bat de novo.
+
+  * O Windows/antivírus avisou sobre "lightroom-mcp"
+      Anote o aviso (ou tire um print). É esperado: o programa não tem
+      assinatura digital. Pode permitir para continuar o teste.
+
+  * Qualquer outra coisa
+      Não tem problema! Anote o que aconteceu, gere o relatório
+      mesmo assim (Parte 5) e mande para o Artur. Problemas também
+      são resultado de teste.
+
+  Os detalhes técnicos ficam em:  Imagens > PPE > _teste > log.txt
