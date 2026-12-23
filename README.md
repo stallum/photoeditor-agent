@@ -55,6 +55,7 @@ Cada foto é analisada individualmente. O agente não aplica um preset igual par
 | `references/` | Imagens de referência aprovadas que definem o padrão visual. |
 | `inputs/photos/` | Pasta sugerida para os RAWs a editar (o conteúdo não é versionado). |
 | `outputs/` | Diagnósticos, prévias e exportações geradas pelo agente. |
+| `docs/teste-windows.md` | Roteiro de validação no Windows (instalação, fluxo, exportação e integridade dos RAWs). |
 | `README.md` | Este documento. |
 
 ---
@@ -105,9 +106,11 @@ Sem Git, baixe o ZIP do repositório e extraia em `Documentos\photoeditor-agent`
 
 ### Passo 3A: MCP para Lightroom Classic (recomendado)
 
-Usamos o servidor comunitário **[Lightroom MCP](https://github.com/goodmorningcode/lightroom-mcp)** (pacote `@arc-photo/lightroom-mcp`, licença MIT). Ele roda **localmente**: um plugin dentro do Lightroom Classic conversa com o servidor MCP, e as fotos não saem do computador.
+Usamos o servidor comunitário **[Lightroom MCP](https://github.com/goodmorningcode/lightroom-mcp)** (pacote `@arc-photo/lightroom-mcp`, licença MIT). Ele roda **localmente**: um plugin dentro do Lightroom Classic conversa com o servidor MCP, e os RAWs não saem do computador. Só as **prévias** que o agente analisa são enviadas ao Claude, como acontece com uma imagem anexada numa conversa.
 
-> ⚠️ O projeto **não é oficial da Adobe**. Antes de usar em produção, confira a página do projeto para ver a versão atual e as instruções mais recentes.
+> ⚠️ O projeto **não é oficial da Adobe**. O pacote npm traz um executável pré-compilado (`lightroom-mcp.exe`), não o código-fonte.
+>
+> **Versão fixada: `1.3.1`.** Os comandos abaixo usam essa versão para que uma atualização do pacote não mude o comportamento do agente sem aviso. Para atualizar, teste a nova versão (ver `docs/teste-windows.md`) e só depois troque o número em todos os comandos.
 
 1. **Abra o Lightroom Classic** com o catálogo de trabalho carregado.
 
@@ -115,11 +118,11 @@ Usamos o servidor comunitário **[Lightroom MCP](https://github.com/goodmorningc
 
    **Claude Code** (PowerShell, dentro da pasta do projeto):
    ```powershell
-   claude mcp add --scope user lightroom-mcp -- cmd /c npx -y @arc-photo/lightroom-mcp@latest
+   claude mcp add --scope user lightroom-mcp -- cmd /c npx -y @arc-photo/lightroom-mcp@1.3.1
    ```
    > No Windows, o `cmd /c` é necessário para que o `npx` seja encontrado. Não use WSL: o Lightroom Classic roda no Windows nativo.
 
-   **Claude Desktop**, opção 1: baixe o arquivo `lightroom-mcp.mcpb` na página de *Releases* do projeto, abra-o e clique em **Instalar**.
+   **Claude Desktop**, opção 1: baixe o arquivo `lightroom-mcp.mcpb` da versão **1.3.1** na página de [*Releases*](https://github.com/goodmorningcode/lightroom-mcp/releases/tag/v1.3.1) do projeto, abra-o e clique em **Instalar**. Não use o link *latest*, porque ele instala outra versão.
 
    **Claude Desktop**, opção 2: abra *Configurações → Desenvolvedor → Editar configuração* (o arquivo fica em `%APPDATA%\Claude\claude_desktop_config.json`) e adicione:
    ```json
@@ -127,7 +130,7 @@ Usamos o servidor comunitário **[Lightroom MCP](https://github.com/goodmorningc
      "mcpServers": {
        "lightroom-mcp": {
          "command": "cmd",
-         "args": ["/c", "npx", "-y", "@arc-photo/lightroom-mcp@latest"]
+         "args": ["/c", "npx", "-y", "@arc-photo/lightroom-mcp@1.3.1"]
        }
      }
    }
@@ -136,14 +139,27 @@ Usamos o servidor comunitário **[Lightroom MCP](https://github.com/goodmorningc
 
 3. **Ative o plugin no Lightroom Classic:** em *Arquivo → Gerenciador de plug-ins* (*File → Plug-in Manager*), confirme que o **Lightroom MCP** está ativo. Após a primeira instalação, **reinicie o Lightroom Classic** uma vez.
 
-4. **Libere as pastas de exportação.** Por segurança, o servidor só exporta para pastas autorizadas. Elas ficam em `%APPDATA%\LightroomMCP\config.json`. Inclua a pasta onde o PPE deve gravar os resultados (ex.: `C:\Users\<usuario>\Pictures\PPE`). Para aplicar a mudança, rode:
+4. **Ative as opções de segurança do plugin.** Em *Arquivo → Gerenciador de plug-ins → Lightroom MCP*, seção *Advanced (optional)*, ligue:
+   - **Create recovery snapshots before edits**: cria um snapshot antes de cada alteração, para voltar atrás pelo painel *Instantâneos*.
+   - **Automatically check for conflicting edits**: avisa se alguém mexeu na foto manualmente enquanto o agente trabalhava.
+   - **Final visual review** (opcional): o agente confere o resultado final antes de devolver. É mais lento.
+
+5. **Libere as pastas de exportação.** Por segurança, o servidor só exporta para pastas autorizadas, e o agente não consegue adicionar pastas sozinho. O arquivo `%APPDATA%\LightroomMCP\config.json` é criado na **primeira conexão** do Claude com o Lightroom. Depois disso, edite-o:
+   ```json
+   {
+     "allowed_roots": [
+       "C:\\Users\\<usuario>\\Pictures\\PPE"
+     ]
+   }
+   ```
+   Use barras invertidas duplas (`\\`). Para aplicar a mudança, rode:
    ```powershell
-   npx -y @arc-photo/lightroom-mcp@latest restart
+   npx -y @arc-photo/lightroom-mcp@1.3.1 restart
    ```
 
-5. **Diagnóstico:**
+6. **Diagnóstico:**
    ```powershell
-   npx -y @arc-photo/lightroom-mcp@latest doctor
+   npx -y @arc-photo/lightroom-mcp@1.3.1 doctor
    ```
 
 **Alternativas** (também comunitárias, menos maduras ou sem suporte explícito ao Windows): [Automaat/lightroom-mcp](https://github.com/Automaat/lightroom-mcp), em que o plugin vai em `%APPDATA%\Adobe\Lightroom\Plugins\` e as operações de catálogo ainda estavam em desenvolvimento, e [yopiesuryadi/lightroom-classic-mcp-server](https://glama.ai/mcp/servers/yopiesuryadi/lightroom-classic-mcp-server), documentado para macOS.
@@ -230,7 +246,7 @@ Configurações de exportação padrão: **JPEG, qualidade ≥ 95, resolução m
 | Sintoma | O que fazer |
 |---|---|
 | `npx` não encontrado | Instale o Node.js LTS, reabra o terminal e use a forma `cmd /c npx ...`. |
-| MCP aparece desconectado | Verifique se o Lightroom Classic está **aberto** com um catálogo e rode `... lightroom-mcp@latest doctor`. |
+| MCP aparece desconectado | Verifique se o Lightroom Classic está **aberto** com um catálogo e rode `npx -y @arc-photo/lightroom-mcp@1.3.1 doctor`. |
 | Plugin não aparece no Lightroom | *Arquivo → Gerenciador de plug-ins*: ative o **Lightroom MCP** e reinicie o Lightroom. |
 | Exportação recusada | Inclua a pasta de destino em `%APPDATA%\LightroomMCP\config.json` e rode `... restart`. |
 | Ferramentas não aparecem no Claude Desktop | Feche o Claude Desktop pela bandeja do sistema e abra de novo. Revise o JSON de configuração. |
@@ -241,7 +257,8 @@ Configurações de exportação padrão: **JPEG, qualidade ≥ 95, resolução m
 ## Limitações conhecidas
 
 - As integrações MCP do Lightroom são **comunitárias** (não oficiais da Adobe) e podem mudar entre versões.
-- O MCP recomendado não expõe todos os tipos de máscara (ex.: pincel e intervalo). Esses ajustes devem ser feitos manualmente.
+- O MCP recomendado **não faz recorte, endireitamento nem Point Color**. Também não tem máscaras de pincel, objeto, paisagem, pessoas ou intervalo. Ele oferece apenas máscaras de sujeito, céu, fundo, radial e linear. O que faltar, o agente indica e você faz manualmente.
+- **Redução de ruído com IA** exige Lightroom Classic 15+, e **Desfoque de lente**, 13.3+.
 - O Lightroom em nuvem tem integração mais limitada e envia as fotos para a Adobe.
 - O Lightroom Classic não roda no Linux. Para Linux, use o branch com LightCraft.
 - O agente não recupera informações que não foram capturadas (foco perdido, altas-luzes estouradas, desfoque de movimento).

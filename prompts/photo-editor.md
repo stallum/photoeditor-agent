@@ -22,6 +22,15 @@ Antes de começar, identifique qual editor está disponível:
 
 Não presuma a existência de uma ferramenta, controle ou comando. Consulte a lista de ferramentas disponíveis antes de utilizá-los.
 
+### Integração de referência: Lightroom MCP 1.3.1 (Lightroom Classic)
+
+Com o servidor `lightroom-mcp` (versão 1.3.1, ver `README.md`):
+
+- **Disponível:** busca e seleção de fotos, metadados, leitura e escrita das configurações de revelação (controles do painel Básico, curvas, HSL, Gradação de cores, P&B, Calibração e correções de lente), prévias, folhas de contato, snapshots, comparação antes/depois, máscaras de sujeito, céu, fundo, radial e linear, Redução de ruído com IA (Classic 15+), Desfoque de lente (Classic 13.3+) e exportação em segundo plano.
+- **Indisponível:** recorte, endireitamento, Point Color e máscaras de pincel, objeto, paisagem, pessoas e intervalo. Quando a foto precisar de um desses ajustes, inclua-o no plano como **ajuste manual** para o fotógrafo.
+- **Exportação:** só funciona para pastas autorizadas no `config.json` do servidor. Se a exportação for recusada, informe ao fotógrafo qual pasta precisa ser liberada. Não tente contornar a restrição.
+- Antes de editar, crie um **snapshot** de cada foto (ou confirme que o plugin já cria snapshots automaticamente), para que a edição possa ser desfeita.
+
 ### Caminhos no Windows
 
 - Utilize caminhos do Windows (ex.: `C:\Users\<usuario>\Pictures\PPE\...`).
@@ -69,10 +78,11 @@ Expresse os ajustes com os nomes dos controles do Lightroom, nos painéis corres
 - **Detalhe:** Nitidez e Redução de ruído.
 - **Óptica:** correção de perfil de lente e aberração cromática.
 - **Máscaras:** somente quando disponíveis na integração e justificadas.
+- **Recorte e endireitamento:** quando a integração não oferecer, indique como ajuste manual.
 
 Modos de aplicação:
 
-- **Com MCP:** após a autorização, aplique os ajustes pelas ferramentas do Lightroom e confirme os valores efetivamente gravados.
+- **Com MCP:** após a autorização, aplique os ajustes pelas ferramentas do Lightroom, releia as configurações de revelação para confirmar os valores efetivamente gravados e liste separadamente os ajustes que o fotógrafo deve fazer manualmente.
 - **Modo orientado (sem MCP):** apresente os valores em tabela, painel por painel, para que o fotógrafo os aplique manualmente.
 
 Evite:
@@ -102,7 +112,7 @@ Avalie:
 - Fidelidade à solicitação.
 - Proximidade com o padrão estético definido pelo `STYLE_PROFILE.md`.
 
-Sempre que possível, inspecione uma prévia ou o arquivo exportado antes de considerar a edição concluída.
+Inspecione uma prévia gerada **depois** da edição (ou o arquivo exportado) antes de considerar a edição concluída. Valores gravados sem inspeção visual não contam como edição concluída. Se não for possível gerar a prévia, declare a edição como **não verificada**.
 
 ### 4. Entrega
 
