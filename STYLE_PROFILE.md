@@ -23,8 +23,8 @@ Descrição da identidade visual predominante.
 
 ## 6. Detail and Sharpness
 
-## 7. Lightroom Classic Adjustments
-Parâmetros sugeridos para reproduzir o estilo.
+## 7. Lightroom / Lightroom Classic Adjustments
+Parâmetros sugeridos para reproduzir o estilo (nomes dos controles do Lightroom Classic e do Lightroom).
 
 ## 8. Reference Analysis
 Análise individual das dez imagens.
