@@ -1,0 +1,254 @@
+﻿=====================================================================
+  PPE - CULTO DA VIRADA - GUIA DO OPERADOR
+=====================================================================
+
+Neste trabalho, o Claude edita TODAS as fotos do Culto da Virada no
+Lightroom Classic, seguindo o estilo do PPE.
+
+Você não precisa saber programar nem saber editar fotos. Você vai:
+  - dar duplo clique em alguns arquivos desta pasta;
+  - copiar e colar mensagens prontas no Claude;
+  - olhar o resultado de cada lote e autorizar o próximo.
+
+O trabalho é feito em LOTES DE 10 FOTOS. Ele pode ser interrompido e
+continuado depois (até em outro dia) sem perder nada.
+
+  IMPORTANTE:
+  - As fotos originais NUNCA são alteradas. O Lightroom só guarda
+    os ajustes, e o script confere no final que os RAWs estão idênticos.
+  - Este é o primeiro trabalho de verdade do PPE neste computador.
+    Se algo parecer errado, PARE e avise o Artur. Não tem problema
+    parar no meio: dá para continuar depois.
+
+
+---------------------------------------------------------------------
+ ANTES DE COMEÇAR, VOCÊ PRECISA DE:
+---------------------------------------------------------------------
+
+  [ ] Windows 10 ou 11.
+  [ ] Adobe Lightroom Classic, versão 14 ou mais nova.
+  [ ] Uma conta do Claude com plano pago (Pro ou Max).
+  [ ] TODAS as fotos RAW do Culto da Virada numa pasta do computador
+      (pode ter subpastas, por exemplo uma por câmera).
+  [ ] O nome do ministro que pregou no culto.
+  [ ] Internet.
+  [ ] Tempo: cerca de 10 a 20 minutos por lote de 10 fotos.
+      Ex.: 200 fotos = 20 lotes. Dá para dividir em vários dias.
+
+  O plano do Claude tem limite de uso. Se aparecer um aviso de que o
+  limite foi atingido, é normal: espere o horário indicado e continue
+  com a mensagem [RETOMAR] (veja a Parte 5).
+
+
+---------------------------------------------------------------------
+ PARTE 1 - PREPARAR O LIGHTROOM (uns 10 minutos)
+---------------------------------------------------------------------
+
+Vamos usar um catálogo SÓ para este trabalho, para não misturar com
+outras fotos.
+
+  1. Abra o Lightroom Classic.
+  2. Menu Arquivo > Novo catálogo...
+     Dê o nome "culto-da-virada" e salve.
+  3. Clique em Importar (canto inferior esquerdo).
+  4. À esquerda, escolha a pasta com as fotos do Culto da Virada.
+     Marque "Incluir subpastas" se as fotos estiverem em subpastas.
+  5. No topo da tela, escolha ADICIONAR (não use "Copiar" nem "Mover").
+  6. Clique em Importar e espere terminar (pode demorar).
+  7. Deixe o Lightroom ABERTO durante todo o trabalho.
+
+
+---------------------------------------------------------------------
+ PARTE 2 - PREPARAR O COMPUTADOR (uns 10 a 20 minutos)
+---------------------------------------------------------------------
+
+  1. Dê duplo clique em:   1-preparar.bat
+
+     Se aparecer uma tela azul "O Windows protegeu o computador":
+     clique em "Mais informações" e depois em "Executar assim mesmo".
+
+  2. Uma janela preta vai abrir e checar o computador:
+       [OK]     verde    = tudo certo
+       [AVISO]  amarelo  = atenção, mas dá para continuar
+       [ERRO]   vermelho = precisa resolver (a própria janela diz como)
+
+     Se faltar o NODE.JS, o site abre sozinho: baixe a versão "LTS",
+     instale e rode o 1-preparar.bat de novo.
+     Se faltar o CLAUDE CODE, responda "s" para instalar, feche a
+     janela e rode o 1-preparar.bat de novo.
+
+  3. Ele vai perguntar:
+       - o NOME DO MINISTRO;
+       - a DATA do culto (aperte ENTER para 2026-12-31).
+
+  4. Se a pasta Imagens estiver no OneDrive, ele vai avisar. O mais
+     seguro é responder "n" e escolher uma pasta fora do OneDrive
+     (por exemplo, criar C:\PPE).
+
+  5. Escolha a PASTA com todas as fotos do culto.
+     Ele vai conferir foto por foto (pode levar alguns minutos) e
+     avisar se houver fotos repetidas, com problema ou com o mesmo
+     nome.
+
+  6. Ele pergunta se quer fazer a CÓPIA DOS ORIGINAIS. Se houver
+     espaço, responda "s". É uma cópia de segurança dos RAWs.
+
+  7. Quando pedir, confirme que o Lightroom está aberto com o
+     catálogo "culto-da-virada" e aperte ENTER.
+
+  8. No final aparece quantas fotos e quantos lotes o trabalho tem.
+     ANOTE o número de fotos.
+
+
+---------------------------------------------------------------------
+ PARTE 3 - ATIVAR O PLUGIN NO LIGHTROOM (uns 3 minutos)
+---------------------------------------------------------------------
+
+  1. No Lightroom: menu Arquivo > Gerenciador de plug-ins.
+  2. Clique em "Lightroom MCP". Se estiver desativado, clique em "Ativar".
+     (Se ele não aparecer, feche e abra o Lightroom e olhe de novo.)
+  3. Na seção "Advanced (optional)", MARQUE:
+       [x] Create recovery snapshots before edits
+       [x] Automatically check for conflicting edits
+  4. Clique em Concluído.
+  5. Se precisou ativar o plugin agora, feche e abra o Lightroom
+     (com o catálogo "culto-da-virada").
+
+
+---------------------------------------------------------------------
+ PARTE 4 - COMEÇAR O TRABALHO COM O CLAUDE
+---------------------------------------------------------------------
+
+  1. Abra o arquivo   MENSAGENS-PARA-O-CLAUDE.txt   desta pasta
+     (foi criado na Parte 2) e deixe-o aberto ao lado.
+
+  2. Dê duplo clique em:   2-abrir-claude.bat
+
+  3. Na primeira vez, o Claude pede LOGIN (abre o navegador) e
+     pergunta se você confia nesta pasta: escolha SIM.
+
+  4. Durante o trabalho, o Claude pede PERMISSÃO para usar o
+     Lightroom e para escrever o arquivo de progresso. Pode escolher
+     "Yes" ou a opção que permite sem perguntar de novo.
+     (Use as setas do teclado e ENTER.)
+
+  5. Mande a mensagem [M1].
+     O número de fotos que o Claude informar deve ser IGUAL ao que
+     você anotou na Parte 2. Se for diferente, PARE e avise o Artur.
+
+  6. Dê duplo clique em:   3-liberar-pasta.bat
+     (Isso autoriza o Lightroom a salvar as fotos editadas na pasta
+     do trabalho.)
+
+  7. Mande a mensagem [INICIAR].
+
+
+---------------------------------------------------------------------
+ PARTE 5 - O CICLO DE CADA LOTE (repetir até acabar)
+---------------------------------------------------------------------
+
+  Para cada lote de 10 fotos:
+
+  a) O Claude analisa as fotos e mostra um PLANO de edição.
+     Ele NÃO edita antes de você autorizar.
+
+  b) Se estiver tudo certo, mande [APLICAR].
+     O Claude aplica os ajustes, confere cada foto e exporta.
+
+  c) OLHE AS FOTOS no Lightroom (módulo Revelação). Para comparar com
+     o original, aperte a tecla  \  (barra invertida) no teclado.
+     Se alguma foto ficou ruim, use a mensagem [CORRIGIR], trocando
+     o nome do arquivo e o problema. Exemplos de problema:
+       "o rosto ficou muito claro"
+       "a pele ficou amarelada"
+       "ficou escura demais"
+
+  d) Mande [PROXIMO] para ir ao próximo lote.
+
+  A CADA 3 LOTES (ou se o Claude ficar lento, ou avisar que a
+  conversa está longa):
+     - digite   /clear   e aperte ENTER;
+     - mande a mensagem [RETOMAR].
+  Isso "limpa a memória" do Claude, que continua de onde parou
+  usando o arquivo progresso.md.
+
+  PARA PARAR NO MEIO (ou continuar outro dia):
+     - espere o Claude terminar o lote atual;
+     - digite   /exit   e aperte ENTER.
+  Para continuar: abra o Lightroom (catálogo "culto-da-virada"),
+  dê duplo clique em 2-abrir-claude.bat e mande [RETOMAR].
+  NÃO rode o 1-preparar.bat de novo.
+
+  Para ver como está o andamento a qualquer momento:
+  dê duplo clique em 4-verificar.bat e responda "n" na pergunta
+  "terminou todos os lotes?".
+
+
+---------------------------------------------------------------------
+ PARTE 6 - FINALIZAR
+---------------------------------------------------------------------
+
+  1. Quando o Claude disser que não há mais fotos, mande [REVISAR].
+     Ele lista as fotos que precisam de atenção (por exemplo, recorte
+     a fazer à mão). Anote ou tire print.
+
+  2. Digite   /exit   e aperte ENTER.
+
+  3. Dê duplo clique em:   4-verificar.bat
+     - Ele confere se as fotos originais continuam intactas;
+     - confere se todas as fotos foram exportadas;
+     - confere o tamanho e as cores dos JPEGs;
+     - pergunta se o trabalho terminou: responda "s" e depois as
+       perguntas de sim ou não.
+
+  4. O relatório abre no Bloco de Notas e fica salvo na Área de
+     Trabalho:   relatorio-culto-virada-(data).txt
+
+  5. Mande para o Artur:
+       - o relatório;
+       - o arquivo   culto-virada\progresso.md   (desta pasta);
+       - prints de tela, se tiver.
+
+  As fotos editadas ficam em:
+     Imagens > PPE > (data)-(ministro)-culto-da-virada > editadas
+  (ou na pasta fora do OneDrive que você escolheu na Parte 2)
+
+  Obrigado!
+
+
+---------------------------------------------------------------------
+ DEU PROBLEMA?
+---------------------------------------------------------------------
+
+  * A janela preta abre e fecha rápido
+      Clique com o botão direito num espaço vazio desta pasta >
+      "Abrir no Terminal" (Windows 11) ou, com Shift apertado,
+      "Abrir janela do PowerShell aqui" (Windows 10), e digite:
+          .\1-preparar.bat
+      Assim dá para ler a mensagem. Tire um print e mande para o Artur.
+
+  * "claude não é reconhecido como um comando"
+      Feche TODAS as janelas pretas e rode o 1-preparar.bat de novo.
+      Se continuar, reinicie o computador.
+
+  * O Claude diz que não consegue falar com o Lightroom
+      - O Lightroom está aberto, com o catálogo "culto-da-virada"?
+      - O plugin está ativo? (Parte 3)
+      - Feche e abra o Lightroom e mande a mensagem de novo.
+
+  * O Claude diz que não pode exportar para a pasta
+      Dê duplo clique em 3-liberar-pasta.bat e mande a mensagem de novo.
+
+  * O Claude editou uma foto SEM pedir autorização
+      PARE (aperte Esc), tire um print e avise o Artur.
+      A foto pode ser desfeita no Lightroom pelo painel "Instantâneos".
+
+  * O computador desligou / o Claude travou
+      Sem problema. Abra o Lightroom, dê duplo clique em
+      2-abrir-claude.bat e mande [RETOMAR]. O Claude confere o que já
+      foi feito antes de continuar.
+
+  * O Windows/antivírus avisou sobre "lightroom-mcp"
+      É esperado: o programa não tem assinatura digital. Pode permitir.
+
+  Os detalhes técnicos ficam em:  Imagens > PPE > _culto-virada > log.txt
